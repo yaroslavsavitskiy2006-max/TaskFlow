@@ -1,0 +1,15 @@
+*
+!requirements.txt
+!requirements-dev.txt
+!pyproject.toml
+!src/
+!src/**/*.py
+!migrations/
+!migrations/*.sql
+!tests/
+!tests/**/*.py
+!docker/
+!docker/start.sh
+**/__pycache__
+**/*.pyc
+**/.env*

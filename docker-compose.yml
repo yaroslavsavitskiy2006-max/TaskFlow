@@ -1,0 +1,54 @@
+x-client: &client
+  environment:
+    PGHOST: db
+    PGPORT: "5432"
+    PGDATABASE: taskflow
+    PGUSER: taskflow
+    JWT_SECRET: "${JWT_SECRET:-}"
+    CORS_ORIGINS: "${CORS_ORIGINS:-}"
+    MAX_BODY_BYTES: "${MAX_BODY_BYTES:-1048576}"
+    POOL_SIZE: "${POOL_SIZE:-12}"
+  depends_on:
+    db:
+      condition: service_healthy
+  volumes:
+    - credentials:/run/taskflow:ro
+services:
+  db:
+    image: postgres:16-bookworm
+    entrypoint: ["/bin/sh", "/opt/database.sh"]
+    environment:
+      POSTGRES_DB: taskflow
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C.UTF-8"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - credentials:/run/taskflow
+      - ./docker/database.sh:/opt/database.sh:ro
+      - ./docker/role.sql:/docker-entrypoint-initdb.d/10-role.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "taskflow", "-d", "taskflow"]
+      interval: 2s
+      timeout: 3s
+      retries: 25
+  api:
+    <<: *client
+    build:
+      context: .
+      target: runtime
+    ports:
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready',timeout=4)"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  checks:
+    <<: *client
+    profiles: ["test"]
+    build:
+      context: .
+      target: checks
+volumes:
+  pgdata:
+  credentials:
