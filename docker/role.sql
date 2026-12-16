@@ -1,0 +1,3 @@
+\getenv app_password APP_DB_PASSWORD
+CREATE ROLE taskflow LOGIN PASSWORD :'app_password' NOSUPERUSER NOCREATEDB NOCREATEROLE;
+ALTER DATABASE taskflow OWNER TO taskflow;
