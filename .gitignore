@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+*.local
+*.key
+.venv/
+.coverage*
+htmlcov/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.idea/
+.vscode/
+reports/
+.DS_Store
