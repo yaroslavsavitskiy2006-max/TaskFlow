@@ -1,0 +1,29 @@
+name: TaskFlow CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and build
+        run: |
+          docker compose --profile test config -q
+          docker compose --profile test build api checks
+          docker compose pull db
+      - name: Check startup and migrations
+        run: |
+          docker compose up -d --wait --wait-timeout 60
+          curl -fsS http://localhost:8000/health
+          curl -fsS http://localhost:8000/health/ready
+          curl -fsS http://localhost:8000/openapi.json > /dev/null
+          make migrate
+      - name: Run Ruff and pytest with coverage
+        run: |
+          make lint
+          make test
+      - name: Stop temporary services
+        if: always()
+        run: docker compose --profile test down -v
