@@ -1,0 +1,136 @@
+TASKFLOW_TEST_LOCAL=1 python -m pytest -q --cov=src --cov-report=term-missing --cov-fail-under=80 -vv --tb=short
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- .flow/bin/python
+cachedir: .pytest_cache
+rootdir: taskflow
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.15.1, cov-7.1.0, anyio-4.16.0
+collecting ... collected 90 items
+
+tests/acceptance/test_accounts.py::test_auth_01_02_03_07_register PASSED [  1%]
+tests/acceptance/test_accounts.py::test_auth_04_05_validation[email-invalid] PASSED [  2%]
+tests/acceptance/test_accounts.py::test_auth_04_05_validation[password-a1] PASSED [  3%]
+tests/acceptance/test_accounts.py::test_auth_04_05_validation[password-aaaaaaaaaa] PASSED [  4%]
+tests/acceptance/test_accounts.py::test_auth_04_05_validation[password-1111111111] PASSED [  5%]
+tests/acceptance/test_accounts.py::test_auth_04_05_validation[full_name-  ] PASSED [  6%]
+tests/acceptance/test_accounts.py::test_auth_06_required[body0] PASSED   [  7%]
+tests/acceptance/test_accounts.py::test_auth_06_required[None] PASSED    [  8%]
+tests/acceptance/test_accounts.py::test_auth_08_09_login PASSED          [ 10%]
+tests/acceptance/test_accounts.py::test_auth_11_12_bearer_required PASSED [ 11%]
+tests/acceptance/test_accounts.py::test_auth_14_15_rotate_family PASSED  [ 12%]
+tests/acceptance/test_accounts.py::test_auth_16_logout PASSED            [ 13%]
+tests/acceptance/test_accounts.py::test_auth_18_limit PASSED             [ 14%]
+tests/acceptance/test_accounts.py::test_usr_01_02_03_07_08_profile PASSED [ 15%]
+tests/acceptance/test_accounts.py::test_usr_04_05_06_password PASSED     [ 16%]
+tests/acceptance/test_comments.py::test_cmt_01_02_03_04_12_comments PASSED [ 17%]
+tests/acceptance/test_comments.py::test_cmt_05_to_10_moderation PASSED   [ 18%]
+tests/acceptance/test_http.py::test_err_01_to_04_envelope PASSED         [ 20%]
+tests/acceptance/test_http.py::test_sec_01_02_private_resources PASSED   [ 21%]
+tests/acceptance/test_http.py::test_sec_03_limit PASSED                  [ 22%]
+tests/acceptance/test_http.py::test_sec_04_05_nfr_01_02_03_headers PASSED [ 23%]
+tests/acceptance/test_http.py::test_swagger PASSED                       [ 24%]
+tests/acceptance/test_lists.py::test_lst_01_to_09_11_12_filters_and_order PASSED [ 25%]
+tests/acceptance/test_lists.py::test_lst_10_13_bad_query[sort=password] PASSED [ 26%]
+tests/acceptance/test_lists.py::test_lst_10_13_bad_query[page=0] PASSED  [ 27%]
+tests/acceptance/test_lists.py::test_lst_10_13_bad_query[page_size=-1] PASSED [ 28%]
+tests/acceptance/test_lists.py::test_lst_10_13_bad_query[status=unknown] PASSED [ 30%]
+tests/acceptance/test_lists.py::test_lst_10_13_bad_query[due_after=abc] PASSED [ 31%]
+tests/acceptance/test_lists.py::test_lst_14_search_is_literal PASSED     [ 32%]
+tests/acceptance/test_projects.py::test_prj_01_04_05_09_15_16 PASSED     [ 33%]
+tests/acceptance/test_projects.py::test_prj_02_03_sizes PASSED           [ 34%]
+tests/acceptance/test_projects.py::test_prj_06_07_08_pages PASSED        [ 35%]
+tests/acceptance/test_projects.py::test_prj_10_14_mem_05_11 PASSED       [ 36%]
+tests/acceptance/test_projects.py::test_prj_11_12_tsk_25_cmt_11_archive PASSED [ 37%]
+tests/acceptance/test_projects.py::test_prj_13_cascade PASSED            [ 38%]
+tests/acceptance/test_projects.py::test_mem_01_02_03_04_06_10 PASSED     [ 40%]
+tests/acceptance/test_projects.py::test_mem_07_08_09_owner PASSED        [ 41%]
+tests/acceptance/test_projects.py::test_mem_12_unassign PASSED           [ 42%]
+tests/acceptance/test_projects.py::test_simultaneous_owner_removal PASSED [ 43%]
+tests/acceptance/test_tasks.py::test_tsk_01_02_03_09_10 PASSED           [ 44%]
+tests/acceptance/test_tasks.py::test_tsk_04_05_06_08_validation PASSED   [ 45%]
+tests/acceptance/test_tasks.py::test_tsk_07_19_20_assign PASSED          [ 46%]
+tests/acceptance/test_tasks.py::test_tsk_11_12_13_version PASSED         [ 47%]
+tests/acceptance/test_tasks.py::test_tsk_14_race PASSED                  [ 48%]
+tests/acceptance/test_tasks.py::test_tsk_15_17_transitions[steps0] PASSED [ 50%]
+tests/acceptance/test_tasks.py::test_tsk_15_17_transitions[steps1] PASSED [ 51%]
+tests/acceptance/test_tasks.py::test_tsk_15_17_transitions[steps2] PASSED [ 52%]
+tests/acceptance/test_tasks.py::test_tsk_16_18_bad_transition[todo-done] PASSED [ 53%]
+tests/acceptance/test_tasks.py::test_tsk_16_18_bad_transition[done-cancelled] PASSED [ 54%]
+tests/acceptance/test_tasks.py::test_tsk_21_22_23_delete PASSED          [ 55%]
+tests/integration/test_accounts.py::test_auth_10_usr_09_10_11_admin PASSED [ 56%]
+tests/integration/test_accounts.py::test_auth_13_expiry PASSED           [ 57%]
+tests/integration/test_accounts.py::test_auth_17_storage PASSED          [ 58%]
+tests/integration/test_accounts.py::test_nfr_06_idempotent_migrations PASSED [ 60%]
+tests/integration/test_database.py::test_tsk_24_soft_delete_and_prj_13_cascades PASSED [ 61%]
+tests/integration/test_database.py::test_lst_15_count_queries PASSED     [ 62%]
+tests/integration/test_database.py::test_lst_16_latency PASSED           [ 63%]
+tests/integration/test_service.py::test_err_05_nfr_02_recovery PASSED    [ 64%]
+tests/integration/test_service.py::test_nfr_04_logs_and_cors PASSED      [ 65%]
+tests/integration/test_service.py::test_nfr_07_graceful_shutdown PASSED  [ 66%]
+tests/integration/test_service.py::test_demo PASSED                      [ 67%]
+tests/unit/test_rules.py::test_transition_matrix[todo-todo] PASSED       [ 68%]
+tests/unit/test_rules.py::test_transition_matrix[todo-in_progress] PASSED [ 70%]
+tests/unit/test_rules.py::test_transition_matrix[todo-done] PASSED       [ 71%]
+tests/unit/test_rules.py::test_transition_matrix[todo-cancelled] PASSED  [ 72%]
+tests/unit/test_rules.py::test_transition_matrix[in_progress-todo] PASSED [ 73%]
+tests/unit/test_rules.py::test_transition_matrix[in_progress-in_progress] PASSED [ 74%]
+tests/unit/test_rules.py::test_transition_matrix[in_progress-done] PASSED [ 75%]
+tests/unit/test_rules.py::test_transition_matrix[in_progress-cancelled] PASSED [ 76%]
+tests/unit/test_rules.py::test_transition_matrix[done-todo] PASSED       [ 77%]
+tests/unit/test_rules.py::test_transition_matrix[done-in_progress] PASSED [ 78%]
+tests/unit/test_rules.py::test_transition_matrix[done-done] PASSED       [ 80%]
+tests/unit/test_rules.py::test_transition_matrix[done-cancelled] PASSED  [ 81%]
+tests/unit/test_rules.py::test_transition_matrix[cancelled-todo] PASSED  [ 82%]
+tests/unit/test_rules.py::test_transition_matrix[cancelled-in_progress] PASSED [ 83%]
+tests/unit/test_rules.py::test_transition_matrix[cancelled-done] PASSED  [ 84%]
+tests/unit/test_rules.py::test_transition_matrix[cancelled-cancelled] PASSED [ 85%]
+tests/unit/test_rules.py::test_literal_search_and_order PASSED           [ 86%]
+tests/unit/test_rules.py::test_email[a@localhost] PASSED                 [ 87%]
+tests/unit/test_rules.py::test_email[a..b@test.local] PASSED             [ 88%]
+tests/unit/test_rules.py::test_email[x@-a.local] PASSED                  [ 90%]
+tests/unit/test_rules.py::test_email[X] PASSED                           [ 91%]
+tests/unit/test_rules.py::test_email[@test.local] PASSED                 [ 92%]
+tests/unit/test_rules.py::test_due_dates PASSED                          [ 93%]
+tests/unit/test_rules.py::test_patch_requires_actual_change_and_integer_version[patch0] PASSED [ 94%]
+tests/unit/test_rules.py::test_patch_requires_actual_change_and_integer_version[patch1] PASSED [ 95%]
+tests/unit/test_rules.py::test_patch_requires_actual_change_and_integer_version[patch2] PASSED [ 96%]
+tests/unit/test_rules.py::test_patch_requires_actual_change_and_integer_version[patch3] PASSED [ 97%]
+tests/unit/test_rules.py::test_settings PASSED                           [ 98%]
+tests/unit/test_rules.py::test_pool_diagnostic_omits_raw_text PASSED     [100%]
+
+LST-15 | SQL calls per 20 tasks with assignees: 3
+LST-16 | 10000 tasks, 200 HTTP GETs | median=55.89 ms | p95=71.91 ms | max=119.95 ms
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                Stmts   Miss  Cover   Missing
+-------------------------------------------------
+src/__init__.py         0      0   100%
+src/access.py          24      0   100%
+src/admin.py           12      5    58%   21-25
+src/auth.py            33      0   100%
+src/comments.py        39      0   100%
+src/config.py          18      0   100%
+src/db.py              25      0   100%
+src/demo.py            47      2    96%   27, 66
+src/errors.py          49      0   100%
+src/feed.py            41      0   100%
+src/http.py            62      2    97%   48, 66
+src/main.py            41      0   100%
+src/members.py         52      0   100%
+src/migrate.py         37      6    84%   19-22, 38, 49
+src/pagination.py      18      1    94%   48
+src/projects.py        38      0   100%
+src/schemas.py        152      1    99%   86
+src/security.py        86      1    99%   129
+src/tasks.py           50      0   100%
+src/users.py           32      0   100%
+-------------------------------------------------
+TOTAL                 856     18    98%
+Required test coverage of 80% reached. Total coverage: 97.90%
+============================= 90 passed in 46.67s ==============================
+
+TASKFLOW_TEST_LOCAL=0 python -m pytest -q tests/acceptance
+..................................................                       [100%]
+50 passed in 5.75s
